@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h1>All Blog Posts</h1>
+
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post-card">
+                <h2>{{ post[1] }}</h2>
+                <p>{{ post[2] }}</p>
+                <p><small>Created: {{ post[3] }}</small></p>
+
+                <div class="buttons">
+                    <a href="{{ url_for('update_post', post_id=post[0]) }}" class="edit-btn">Edit</a>
+
+                    <form action="{{ url_for('delete_post', post_id=post[0]) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No posts found.</p>
+    {% endif %}
+</div>
+{% endblock %}
